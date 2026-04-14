@@ -1,0 +1,84 @@
+Profile (User)
+│
+├── id (uuid)
+├── name
+├── company_logo
+├── company_website
+├── company_location
+├── email
+├── bio
+├── title
+├── profile_image
+├── resume
+├── linkedin
+├── instagram
+│
+└── authentication fields
+    ├── password
+    └── pin
+│
+│
+Skills
+│
+├── id (uuid)
+├── name (unique)
+├── icon (svg)
+├── type (backend / frontend / payment / sms / tool)
+├── order
+├── is_active
+│
+│
+Experiences (Company + Role)
+│
+├── id (uuid)
+├── company_name
+├── role 🔥
+├── start_date
+├── end_date (nullable)
+├── is_current
+├── description
+│
+└── (same company → multiple roles allowed 🔥)
+│
+│
+Projects
+│
+├── id (uuid)
+├── company_id 🔥 (FK → experiences.id)
+├── title
+├── description
+├── github_link
+├── live_link
+├── is_featured
+├── order
+│
+└── relations:
+    ├── project_images 🔥
+    └── project_skills 🔥
+│
+│
+Project Images
+│
+├── id (uuid)
+├── project_id 🔥
+├── image
+├── order
+├── is_active
+│
+│
+Project Skills (Pivot 🔥)
+│
+├── id (uuid)
+├── project_id 🔥
+├── skill_id 🔥
+│
+└── unique(project_id, skill_id) 🔥
+│
+│
+Contacts
+│
+├── id (uuid)
+├── name
+├── email
+├── message
+└── timestamps
